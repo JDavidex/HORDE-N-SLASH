@@ -9,7 +9,7 @@
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=900 height=600></canvas>
+      <canvas id="unity-canvas" width=1200 height=675 tabindex="-1"></canvas>
       <div id="unity-loading-bar">
         <div id="unity-logo"></div>
         <div id="unity-progress-bar-empty">
@@ -24,6 +24,7 @@
       </div>
     </div>
     <script>
+
       var container = document.querySelector("#unity-container");
       var canvas = document.querySelector("#unity-canvas");
       var loadingBar = document.querySelector("#unity-loading-bar");
@@ -56,15 +57,15 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/HORDE 'N' SLASH.loader.js";
+      var loaderUrl = buildUrl + "/HORDE-N-SLASH.loader.js";
       var config = {
-        dataUrl: buildUrl + "/HORDE 'N' SLASH.data.unityweb",
-        frameworkUrl: buildUrl + "/HORDE 'N' SLASH.framework.js.unityweb",
-        codeUrl: buildUrl + "/HORDE 'N' SLASH.wasm.unityweb",
+        dataUrl: buildUrl + "/HORDE-N-SLASH.data",
+        frameworkUrl: buildUrl + "/HORDE-N-SLASH.framework.js",
+        codeUrl: buildUrl + "/HORDE-N-SLASH.wasm",
         streamingAssetsUrl: "StreamingAssets",
-        companyName: "DefaultCompany",
+        companyName: "Michi Game Studios",
         productName: "HORDE 'N' SLASH",
-        productVersion: "1.1",
+        productVersion: "1.2",
         showBanner: unityShowBanner,
       };
 
@@ -98,12 +99,12 @@
         // performance, uncomment the following line:
         // config.devicePixelRatio = 1;
 
-        unityShowBanner('WebGL builds are not supported on mobile devices.');
+
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
 
-        canvas.style.width = "900px";
-        canvas.style.height = "600px";
+        canvas.style.width = "1200px";
+        canvas.style.height = "675px";
       }
 
       loadingBar.style.display = "block";
@@ -113,16 +114,18 @@
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
           progressBarFull.style.width = 100 * progress + "%";
-        }).then((unityInstance) => {
-          loadingBar.style.display = "none";
-          fullscreenButton.onclick = () => {
-            unityInstance.SetFullscreen(1);
-          };
-        }).catch((message) => {
-          alert(message);
-        });
-      };
+              }).then((unityInstance) => {
+                loadingBar.style.display = "none";
+                fullscreenButton.onclick = () => {
+                  unityInstance.SetFullscreen(1);
+                };
+              }).catch((message) => {
+                alert(message);
+              });
+            };
+
       document.body.appendChild(script);
+
     </script>
   </body>
 </html>
